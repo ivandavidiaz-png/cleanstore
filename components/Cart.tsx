@@ -173,9 +173,20 @@ export default function Cart({ isOpen, items, onClose, onRemove, onQtyChange }: 
               <p className="text-[8px] tracking-widest text-neutral-600 font-mono uppercase">Envío calculado en el checkout</p>
 
               {/* CHECKOUT BTN */}
-              <button className="w-full bg-white text-black text-[10px] font-bold tracking-[0.4em] uppercase py-4 transition-all duration-500 hover:bg-transparent hover:text-white border border-white active:scale-[0.98]">
-                FINALIZAR COMPRA
-              </button>
+              <button
+  onClick={async () => {
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items }),
+    });
+    const { url } = await res.json();
+    if (url) window.location.href = url;
+  }}
+  className="w-full bg-white text-black text-[10px] font-bold tracking-[0.4em] uppercase py-4 transition-all duration-500 hover:bg-transparent hover:text-white border border-white active:scale-[0.98]"
+>
+  FINALIZAR COMPRA
+</button>
 
               {/* CONTINUE */}
               <button
