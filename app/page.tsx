@@ -202,42 +202,56 @@ export default function Home() {
           </section>
  
           {/* LOOKBOOK — 14 RESEÑAS */}
-          <section className="py-6 px-4 md:px-12 max-w-7xl mx-auto bg-black border-t border-b border-neutral-900/60 overflow-hidden">
-            <div className="flex justify-between items-baseline mb-4">
-              <h2 className="text-xs tracking-[0.4em] text-neutral-400 uppercase font-medium">// Community Lookbook</h2>
-              <span className="text-[9px] tracking-widest text-neutral-600 font-mono uppercase">[ SWIPE // {lookbookReviews.length} REVIEWS ]</span>
+          {/* LOOKBOOK — 14 RESEÑAS */}
+<section className="py-6 px-4 md:px-12 max-w-7xl mx-auto bg-black border-t border-b border-neutral-900/60">
+  <div className="flex justify-between items-baseline mb-4">
+    <h2 className="text-xs tracking-[0.4em] text-neutral-400 uppercase font-medium">// Community Lookbook</h2>
+    <span className="text-[9px] tracking-widest text-neutral-600 font-mono uppercase">[ {lookbookReviews.length} REVIEWS ]</span>
+  </div>
+  <div className="relative group/carousel">
+    {/* FLECHA IZQUIERDA */}
+    <button
+      onClick={() => { const el = document.getElementById('lookbook-scroll'); if(el) el.scrollBy({ left: -280, behavior: 'smooth' }); }}
+      className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-10 h-10 bg-black border border-neutral-700 items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300 opacity-0 group-hover/carousel:opacity-100"
+    >
+      ←
+    </button>
+    {/* FLECHA DERECHA */}
+    <button
+      onClick={() => { const el = document.getElementById('lookbook-scroll'); if(el) el.scrollBy({ left: 280, behavior: 'smooth' }); }}
+      className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-10 h-10 bg-black border border-neutral-700 items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300 opacity-0 group-hover/carousel:opacity-100"
+    >
+      →
+    </button>
+    <div id="lookbook-scroll" className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 md:gap-6 w-full scrollbar-none pb-2 items-start">
+      {lookbookReviews.map((rev) => (
+        <div key={rev.id} className="min-w-[220px] max-w-[220px] md:min-w-[240px] md:max-w-[240px] snap-center flex-shrink-0 flex flex-col group border border-neutral-900/40 md:border-none p-2 md:p-0">
+          <div className="relative w-full h-[280px] md:h-[300px] bg-neutral-950 border border-neutral-900 overflow-hidden transition-all duration-500 group-hover:border-neutral-600 flex-shrink-0">
+            <Image src={rev.imgUrl} alt={`Lookbook by ${rev.user}`} fill sizes="240px" className="object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+            <div className="hidden md:flex absolute inset-0 bg-black/85 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-500 flex-col justify-between p-5 z-20">
+              <div className="flex justify-between items-center border-b border-neutral-800 pb-2">
+                <span className="text-[10px] tracking-widest font-mono text-neutral-400">[{rev.rating} / 5.0]</span>
+                <span className="text-[10px] tracking-widest text-white font-bold">@{rev.user}</span>
+              </div>
+              <p className="text-[11px] tracking-wide text-neutral-300 leading-relaxed font-light italic max-h-[60%] overflow-y-auto pr-1 scrollbar-none">"{rev.comment}"</p>
+              <div className="text-[9px] tracking-[0.2em] text-neutral-600 uppercase">Verified Client //</div>
             </div>
-            <div className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 md:gap-6 w-full scrollbar-none pb-2 items-start">
-              {lookbookReviews.map((rev) => (
-                <div key={rev.id} className="min-w-[220px] max-w-[220px] md:min-w-[240px] md:max-w-[240px] snap-center flex-shrink-0 flex flex-col group border border-neutral-900/40 md:border-none p-2 md:p-0">
-                  <div className="relative w-full h-[280px] md:h-[300px] bg-neutral-950 border border-neutral-900 overflow-hidden transition-all duration-500 group-hover:border-neutral-600 flex-shrink-0">
-                    <Image src={rev.imgUrl} alt={`Lookbook by ${rev.user}`} fill sizes="240px" className="object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                    <div className="absolute inset-0 bg-black/10 mix-blend-multiply" />
-                    {/* HOVER en ordenador */}
-                    <div className="hidden md:flex absolute inset-0 bg-black/85 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-500 flex-col justify-between p-5 z-20">
-                      <div className="flex justify-between items-center border-b border-neutral-800 pb-2">
-                        <span className="text-[10px] tracking-widest font-mono text-neutral-400">[{rev.rating} / 5.0]</span>
-                        <span className="text-[10px] tracking-widest text-white font-bold">@{rev.user}</span>
-                      </div>
-                      <p className="text-[11px] tracking-wide text-neutral-300 leading-relaxed font-light italic max-h-[60%] overflow-y-auto pr-1 scrollbar-none">"{rev.comment}"</p>
-                      <div className="text-[9px] tracking-[0.2em] text-neutral-600 uppercase">Verified Client //</div>
-                    </div>
-                  </div>
-                  {/* Info móvil */}
-                  <div className="block md:hidden mt-2 w-full flex-shrink-0">
-                    <div className="flex justify-between items-center text-[9px] tracking-widest font-mono text-neutral-500 border-b border-neutral-900/60 pb-1 mb-1">
-                      <span className="text-neutral-200 font-bold">@{rev.user}</span>
-                      <span className="text-neutral-400">[{rev.rating}/5.0]</span>
-                    </div>
-                    <p className={`text-[10px] text-neutral-400 font-light leading-relaxed italic ${expandedReview === rev.id ? "" : "line-clamp-2"}`}>"{rev.comment}"</p>
-                    <button onClick={() => setExpandedReview(expandedReview === rev.id ? null : rev.id)} className="text-[9px] tracking-wider text-white font-mono mt-1 uppercase block underline decoration-neutral-800 underline-offset-2 select-none">
-                      {expandedReview === rev.id ? "[ CERRAR - ]" : "[ LEER + ]"}
-                    </button>
-                  </div>
-                </div>
-              ))}
+          </div>
+          <div className="block md:hidden mt-2 w-full">
+            <div className="flex justify-between items-center text-[9px] tracking-widest font-mono text-neutral-500 border-b border-neutral-900/60 pb-1 mb-1">
+              <span className="text-neutral-200 font-bold">@{rev.user}</span>
+              <span className="text-neutral-400">[{rev.rating}/5.0]</span>
             </div>
-          </section>
+            <p className={`text-[10px] text-neutral-400 font-light leading-relaxed italic ${expandedReview === rev.id ? "" : "line-clamp-2"}`}>"{rev.comment}"</p>
+            <button onClick={() => setExpandedReview(expandedReview === rev.id ? null : rev.id)} className="text-[9px] tracking-wider text-white font-mono mt-1 uppercase block underline decoration-neutral-800 underline-offset-2 select-none">
+              {expandedReview === rev.id ? "[ CERRAR - ]" : "[ LEER + ]"}
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
  
           {/* PIEZAS — 6 PRODUCTOS + BOTÓN VER TODO */}
           <section className="py-6 md:py-16 px-4 md:px-12 max-w-7xl mx-auto bg-black">
