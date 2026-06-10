@@ -5,11 +5,24 @@ export async function GET() {
   const key = process.env.NEXT_PUBLIC_WC_KEY;
   const secret = process.env.NEXT_PUBLIC_WC_SECRET;
 
-  const res = await fetch(
-    `${url}/wp-json/wc/v3/products?per_page=100&consumer_key=${key}&consumer_secret=${secret}`,
-    { next: { revalidate: 60 } }
-  );
+  let allProducts: any[] = [];
+  let page = 1;
+  let hasMore = true;
 
-  const data = await res.json();
-  return NextResponse.json(data);
+  while (hasMore) {
+    const res = await fetch(
+      `${url}/wp-json/wc/v3/products?per_page=100&page=${page}&consumer_key=${key}&consumer_secret=${secret}`,
+      { next: { revalidate: 60 } }
+    );
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) {
+      hasMore = false;
+    } else {
+      allProducts = [...allProducts, ...data];
+      if (data.length < 100) hasMore = false;
+      page++;
+    }
+  }
+
+  return NextResponse.json(allProducts);
 }
